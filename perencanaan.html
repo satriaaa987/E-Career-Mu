@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuesioner RIASEC Interaktif 30 Pertanyaan</title>
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to right, #f0f4f7, #d9e2ec);
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+  color: #333;
+}
+.slide {
+  display: none;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: all 0.5s ease;
+}
+.active {
+  display: block;
+  transform: translateX(0);
+  opacity: 1;
+}
+.nav-btn {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-btn:hover {
+  background-color: #007BFF;
+  color: #fff;
+}
+.progress-container {
+  background: #ddd;
+  border-radius: 8px;
+  height: 10px;
+  margin-bottom: 20px;
+}
+.progress-bar {
+  height: 10px;
+  width: 0;
+  background-color: #007BFF;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+label {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #007BFF;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+input[type=radio] {
+  display: none;
+}
+label:hover {
+  background-color: #007BFF;
+  color: #fff;
+}
+label.selected {
+  background-color: #007BFF;
+  color: #fff;
+}
+#result {
+  display:none;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<h1>Kuesioner RIASEC Interaktif (30 Pertanyaan)</h1>
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="slidesContainer">
+
+<!-- ======= 30 Slide ======= -->
+
+<!-- R (1-5) -->
+<div class="slide active"><p>1. Saya suka memperbaiki atau merakit sesuatu dengan tangan saya sendiri. (R)</p>
+<label><input type="radio" name="R1" value="1">1</label>
+<label><input type="radio" name="R1" value="2">2</label>
+<label><input type="radio" name="R1" value="3">3</label>
+<label><input type="radio" name="R1" value="4">4</label>
+<label><input type="radio" name="R1" value="5">5</label></div>
+<div class="slide"><p>2. Saya senang melakukan pekerjaan yang bersifat fisik atau teknis. (R)</p>
+<label><input type="radio" name="R2" value="1">1</label>
+<label><input type="radio" name="R2" value="2">2</label>
+<label><input type="radio" name="R2" value="3">3</label>
+<label><input type="radio" name="R2" value="4">4</label>
+<label><input type="radio" name="R2" value="5">5</label></div>
+<div class="slide"><p>3. Saya suka mencoba hal baru yang membutuhkan keterampilan praktis. (R)</p>
+<label><input type="radio" name="R3" value="1">1</label>
+<label><input type="radio" name="R3" value="2">2</label>
+<label><input type="radio" name="R3" value="3">3</label>
+<label><input type="radio" name="R3" value="4">4</label>
+<label><input type="radio" name="R3" value="5">5</label></div>
+<div class="slide"><p>4. Saya tertarik dengan pekerjaan di bidang teknologi atau mekanik. (R)</p>
+<label><input type="radio" name="R4" value="1">1</label>
+<label><input type="radio" name="R4" value="2">2</label>
+<label><input type="radio" name="R4" value="3">3</label>
+<label><input type="radio" name="R4" value="4">4</label>
+<label><input type="radio" name="R4" value="5">5</label></div>
+<div class="slide"><p>5. Saya merasa nyaman bekerja di luar ruangan atau di lapangan. (R)</p>
+<label><input type="radio" name="R5" value="1">1</label>
+<label><input type="radio" name="R5" value="2">2</label>
+<label><input type="radio" name="R5" value="3">3</label>
+<label><input type="radio" name="R5" value="4">4</label>
+<label><input type="radio" name="R5" value="5">5</label></div>
+
+<!-- I (6-10) -->
+<div class="slide"><p>6. Saya senang mencari jawaban atau menyelesaikan masalah yang kompleks. (I)</p>
+<label><input type="radio" name="I1" value="1">1</label>
+<label><input type="radio" name="I1" value="2">2</label>
+<label><input type="radio" name="I1" value="3">3</label>
+<label><input type="radio" name="I1" value="4">4</label>
+<label><input type="radio" name="I1" value="5">5</label></div>
+<div class="slide"><p>7. Saya suka mempelajari hal baru secara mendalam. (I)</p>
+<label><input type="radio" name="I2" value="1">1</label>
+<label><input type="radio" name="I2" value="2">2</label>
+<label><input type="radio" name="I2" value="3">3</label>
+<label><input type="radio" name="I2" value="4">4</label>
+<label><input type="radio" name="I2" value="5">5</label></div>
+<div class="slide"><p>8. Saya tertarik pada kegiatan yang melibatkan penelitian atau eksperimen. (I)</p>
+<label><input type="radio" name="I3" value="1">1</label>
+<label><input type="radio" name="I3" value="2">2</label>
+<label><input type="radio" name="I3" value="3">3</label>
+<label><input type="radio" name="I3" value="4">4</label>
+<label><input type="radio" name="I3" value="5">5</label></div>
+<div class="slide"><p>9. Saya suka menganalisis data atau informasi. (I)</p>
+<label><input type="radio" name="I4" value="1">1</label>
+<label><input type="radio" name="I4" value="2">2</label>
+<label><input type="radio" name="I4" value="3">3</label>
+<label><input type="radio" name="I4" value="4">4</label>
+<label><input type="radio" name="I4" value="5">5</label></div>
+<div class="slide"><p>10. Saya merasa puas ketika menemukan solusi dari suatu masalah. (I)</p>
+<label><input type="radio" name="I5" value="1">1</label>
+<label><input type="radio" name="I5" value="2">2</label>
+<label><input type="radio" name="I5" value="3">3</label>
+<label><input type="radio" name="I5" value="4">4</label>
+<label><input type="radio" name="I5" value="5">5</label></div>
+
+<!-- A (11-15) -->
+<div class="slide"><p>11. Saya suka menggambar, menulis, atau berkarya kreatif. (A)</p>
+<label><input type="radio" name="A1" value="1">1</label>
+<label><input type="radio" name="A1" value="2">2</label>
+<label><input type="radio" name="A1" value="3">3</label>
+<label><input type="radio" name="A1" value="4">4</label>
+<label><input type="radio" name="A1" value="5">5</label></div>
+<div class="slide"><p>12. Saya senang mengekspresikan diri melalui seni. (A)</p>
+<label><input type="radio" name="A2" value="1">1</label>
+<label><input type="radio" name="A2" value="2">2</label>
+<label><input type="radio" name="A2" value="3">3</label>
+<label><input type="radio" name="A2" value="4">4</label>
+<label><input type="radio" name="A2" value="5">5</label></div>
+<div class="slide"><p>13. Saya tertarik dengan desain, musik, atau fashion. (A)</p>
+<label><input type="radio" name="A3" value="1">1</label>
+<label><input type="radio" name="A3" value="2">2</label>
+<label><input type="radio" name="A3" value="3">3</label>
+<label><input type="radio" name="A3" value="4">4</label>
+<label><input type="radio" name="A3" value="5">5</label></div>
+<div class="slide"><p>14. Saya lebih suka bekerja di lingkungan yang fleksibel dan kreatif. (A)</p>
+<label><input type="radio" name="A4" value="1">1</label>
+<label><input type="radio" name="A4" value="2">2</label>
+<label><input type="radio" name="A4" value="3">3</label>
+<label><input type="radio" name="A4" value="4">4</label>
+<label><input type="radio" name="A4" value="5">5</label></div>
+<div class="slide"><p>15. Saya senang memecahkan masalah dengan ide-ide baru dan unik. (A)</p>
+<label><input type="radio" name="A5" value="1">1</label>
+<label><input type="radio" name="A5" value="2">2</label>
+<label><input type="radio" name="A5" value="3">3</label>
+<label><input type="radio" name="A5" value="4">4</label>
+<label><input type="radio" name="A5" value="5">5</label></div>
+
+<!-- S (16-20) -->
+<div class="slide"><p>16. Saya senang membantu orang yang membutuhkan bantuan. (S)</p>
+<label><input type="radio" name="S1" value="1">1</label>
+<label><input type="radio" name="S1" value="2">2</label>
+<label><input type="radio" name="S1" value="3">3</label>
+<label><input type="radio" name="S1" value="4">4</label>
+<label><input type="radio" name="S1" value="5">5</label></div>
+<div class="slide"><p>17. Saya tertarik menjadi mentor, guru, atau konselor. (S)</p>
+<label><input type="radio" name="S2" value="1">1</label>
+<label><input type="radio" name="S2" value="2">2</label>
+<label><input type="radio" name="S2" value="3">3</label>
+<label><input type="radio" name="S2" value="4">4</label>
+<label><input type="radio" name="S2" value="5">5</label></div>
+<div class="slide"><p>18. Saya merasa puas ketika bisa membuat orang lain senang atau terbantu. (S)</p>
+<label><input type="radio" name="S3" value="1">1</label>
+<label><input type="radio" name="S3" value="2">2</label>
+<label><input type="radio" name="S3" value="3">3</label>
+<label><input type="radio" name="S3" value="4">4</label>
+<label><input type="radio" name="S3" value="5">5</label></div>
+<div class="slide"><p>19. Saya suka bekerja sama dalam tim untuk mencapai tujuan bersama. (S)</p>
+<label><input type="radio" name="S4" value="1">1</label>
+<label><input type="radio" name="S4" value="2">2</label>
+<label><input type="radio" name="S4" value="3">3</label>
+<label><input type="radio" name="S4" value="4">4</label>
+<label><input type="radio" name="S4" value="5">5</label></div>
+<div class="slide"><p>20. Saya peduli terhadap kesejahteraan orang lain. (S)</p>
+<label><input type="radio" name="S5" value="1">1</label>
+<label><input type="radio" name="S5" value="2">2</label>
+<label><input type="radio" name="S5" value="3">3</label>
+<label><input type="radio" name="S5" value="4">4</label>
+<label><input type="radio" name="S5" value="5">5</label></div>
+
+<!-- E (21-25) -->
+<div class="slide"><p>21. Saya suka memimpin atau mengorganisir kegiatan orang lain. (E)</p>
+<label><input type="radio" name="E1" value="1">1</label>
+<label><input type="radio" name="E1" value="2">2</label>
+<label><input type="radio" name="E1" value="3">3</label>
+<label><input type="radio" name="E1" value="4">4</label>
+<label><input type="radio" name="E1" value="5">5</label></div>
+<div class="slide"><p>22. Saya tertarik dengan dunia bisnis, penjualan, atau wirausaha. (E)</p>
+<label><input type="radio" name="E2" value="1">1</label>
+<label><input type="radio" name="E2" value="2">2</label>
+<label><input type="radio" name="E2" value="3">3</label>
+<label><input type="radio" name="E2" value="4">4</label>
+<label><input type="radio" name="E2" value="5">5</label></div>
+<div class="slide"><p>23. Saya berani mengambil risiko dalam pekerjaan atau proyek. (E)</p>
+<label><input type="radio" name="E3" value="1">1</label>
+<label><input type="radio" name="E3" value="2">2</label>
+<label><input type="radio" name="E3" value="3">3</label>
+<label><input type="radio" name="E3" value="4">4</label>
+<label><input type="radio" name="E3" value="5">5</label></div>
+<div class="slide"><p>24. Saya merasa puas ketika berhasil meyakinkan orang lain atau mempengaruhi keputusan. (E)</p>
+<label><input type="radio" name="E4" value="1">1</label>
+<label><input type="radio" name="E4" value="2">2</label>
+<label><input type="radio" name="E4" value="3">3</label>
+<label><input type="radio" name="E4" value="4">4</label>
+<label><input type="radio" name="E4" value="5">5</label></div>
+<div class="slide"><p>25. Saya senang merencanakan strategi untuk mencapai tujuan tertentu. (E)</p>
+<label><input type="radio" name="E5" value="1">1</label>
+<label><input type="radio" name="E5" value="2">2</label>
+<label><input type="radio" name="E5" value="3">3</label>
+<label><input type="radio" name="E5" value="4">4</label>
+<label><input type="radio" name="E5" value="5">5</label></div>
+
+<!-- C (26-30) -->
+<div class="slide"><p>26. Saya senang mengatur, mencatat, atau menata data. (C)</p>
+<label><input type="radio" name="C1" value="1">1</label>
+<label><input type="radio" name="C1" value="2">2</label>
+<label><input type="radio" name="C1" value="3">3</label>
+<label><input type="radio" name="C1" value="4">4</label>
+<label><input type="radio" name="C1" value="5">5</label></div>
+<div class="slide"><p>27. Saya tertarik pada pekerjaan yang terstruktur dan sistematis. (C)</p>
+<label><input type="radio" name="C2" value="1">1</label>
+<label><input type="radio" name="C2" value="2">2</label>
+<label><input type="radio" name="C2" value="3">3</label>
+<label><input type="radio" name="C2" value="4">4</label>
+<label><input type="radio" name="C2" value="5">5</label></div>
+<div class="slide"><p>28. Saya merasa nyaman mengikuti prosedur atau aturan yang jelas. (C)</p>
+<label><input type="radio" name="C3" value="1">1</label>
+<label><input type="radio" name="C3" value="2">2</label>
+<label><input type="radio" name="C3" value="3">3</label>
+<label><input type="radio" name="C3" value="4">4</label>
+<label><input type="radio" name="C3" value="5">5</label></div>
+<div class="slide"><p>29. Saya suka bekerja dengan dokumen, laporan, atau spreadsheet. (C)</p>
+<label><input type="radio" name="C4" value="1">1</label>
+<label><input type="radio" name="C4" value="2">2</label>
+<label><input type="radio" name="C4" value="3">3</label>
+<label><input type="radio" name="C4" value="4">4</label>
+<label><input type="radio" name="C4" value="5">5</label></div>
+<div class="slide"><p>30. Saya senang memastikan segala sesuatu tertata rapi dan sesuai aturan. (C)</p>
+<label><input type="radio" name="C5" value="1">1</label>
+<label><input type="radio" name="C5" value="2">2</label>
+<label><input type="radio" name="C5" value="3">3</label>
+<label><input type="radio" name="C5" value="4">4</label>
+<label><input type="radio" name="C5" value="5">5</label></div>
+
+</div>
+
+<div>
+<button id="backBtn" class="nav-btn">Back</button>
+<button id="nextBtn" class="nav-btn">Next</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+const progressBar = document.getElementById('progressBar');
+
+function updateProgress(){
+  progressBar.style.width = ((currentSlide+1)/slides.length*100) + '%';
+}
+
+function showSlide(n){
+  slides.forEach((s,i)=> s.classList.remove('active'));
+  slides[n].classList.add('active');
+  backBtn.style.display = n === 0 ? 'none' : 'inline-block';
+  nextBtn.textContent = n === slides.length - 1 ? 'Submit' : 'Next';
+  updateProgress();
+}
+showSlide(currentSlide);
+
+document.querySelectorAll('label').forEach(label=>{
+  label.addEventListener('click', ()=>{
+    let name = label.querySelector('input').name;
+    document.querySelectorAll(`label`).forEach(l=>{
+      if(l.querySelector('input').name===name) l.classList.remove('selected');
+    });
+    label.classList.add('selected');
+  });
+});
+
+backBtn.addEventListener('click', ()=>{
+  if(currentSlide>0){ currentSlide--; showSlide(currentSlide); }
+});
+
+nextBtn.addEventListener('click', ()=>{
+  if(currentSlide<slides.length-1){ currentSlide++; showSlide(currentSlide); }
+  else { calculateResult(); }
+});
+
+function calculateResult(){
+  const types = ['R','I','A','S','E','C'];
+  let scores = {R:0,I:0,A:0,S:0,E:0,C:0};
+
+  types.forEach(type=>{
+    for(let i=1;i<=5;i++){
+      const input = document.querySelector(`input[name="${type}${i}"]:checked`);
+      if(input){
+        scores[type] += parseInt(input.value);
+      }
+    }
+  });
+
+  let sortedTypes = [...types].sort((a,b)=>scores[b]-scores[a]);
+  const dominant = sortedTypes[0];
+  const secondary = sortedTypes[1];
+  const third = sortedTypes[2];
+
+  const recommendations = {
+    R:['Teknologi','Teknik','Pertanian','Mekanik'],
+    I:['Science','Riset','Data Analyst','Lab'],
+    A:['Seni','Desain','Musik','Fashion'],
+    S:['Guru','Konselor','Psikolog','Perawat'],
+    E:['Wirausaha','Marketing','Manajer','Politik'],
+    C:['Administrasi','Akuntansi','Arsiparis']
+  };
+
+  const emoji = {R:'🛠️',I:'🔬',A:'🎨',S:'🤝',E:'💼',C:'📊'};
+
+  let resultHTML = `<h3>Hasil Analisis Kamu:</h3>`;
+  resultHTML += `<p><strong>Tipe dominan:</strong> ${dominant} ${emoji[dominant]} – cocok di bidang: ${recommendations[dominant].join(', ')}</p>`;
+  resultHTML += `<p><strong>Tipe pendukung:</strong> ${secondary} ${emoji[secondary]} dan ${third} ${emoji[third]}</p>`;
+
+  document.getElementById('result').innerHTML = resultHTML;
+  document.getElementById('slidesContainer').style.display = 'none';
+  backBtn.style.display = 'none';
+  nextBtn.style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+}
+</script>
+</body>
+</html>

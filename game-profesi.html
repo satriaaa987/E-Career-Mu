@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Tebak Profesi</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container{
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+h2{
+  text-align: center;
+  color: #2c3e50;
+}
+
+.question{
+  margin: 25px 0;
+  font-weight: bold;
+}
+
+.option{
+  margin: 10px 0;
+}
+
+button{
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #3b82f6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover{
+  background: #2563eb;
+}
+
+.center{
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎮 Game Tebak Profesi</h2>
+  <p class="center">Pilih jawaban yang paling tepat</p>
+
+  <div id="game"></div>
+
+  <div class="center">
+    <button onclick="nextQuestion()">Soal Berikutnya</button>
+    <br><br>
+    <a href="index.php">⬅ Kembali ke Menu</a>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Profesi yang bertugas membantu siswa mengatasi masalah pribadi dan akademik adalah?",
+    options: ["Dokter", "Guru BK", "Polisi", "Akuntan"],
+    answer: 1
+  },
+  {
+    q: "Seseorang yang merancang bangunan disebut?",
+    options: ["Arsitek", "Dokter", "Perawat", "Psikolog"],
+    answer: 0
+  },
+  {
+    q: "Profesi yang bekerja di bidang kesehatan untuk merawat pasien?",
+    options: ["Perawat", "Hakim", "Programmer", "Wartawan"],
+    answer: 0
+  },
+  {
+    q: "Pekerjaan yang bertugas menulis berita?",
+    options: ["Editor", "Wartawan", "Fotografer", "Desainer"],
+    answer: 1
+  },
+  {
+    q: "Orang yang membuat dan mengembangkan aplikasi disebut?",
+    options: ["Programmer", "Dokter", "Guru", "Pilot"],
+    answer: 0
+  },
+  {
+    q: "Profesi yang mengemudikan pesawat terbang?",
+    options: ["Nahkoda", "Sopir", "Pilot", "Masinis"],
+    answer: 2
+  },
+  {
+    q: "Pekerjaan yang bertugas mengadili perkara di pengadilan?",
+    options: ["Jaksa", "Pengacara", "Hakim", "Notaris"],
+    answer: 2
+  },
+  {
+    q: "Profesi yang mendesain tampilan visual?",
+    options: ["Desainer Grafis", "Akuntan", "Dokter", "Guru"],
+    answer: 0
+  },
+  {
+    q: "Pekerjaan yang membantu proses keuangan perusahaan?",
+    options: ["Akuntan", "Psikolog", "Perawat", "Arsitek"],
+    answer: 0
+  },
+  {
+    q: "Profesi yang membantu klien memahami diri dan emosinya?",
+    options: ["Psikolog", "Polisi", "Wartawan", "Teknisi"],
+    answer: 0
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+  const q = questions[current];
+  let html = `<div class="question">${current+1}. ${q.q}</div>`;
+  q.options.forEach((opt, i) => {
+    html += `
+      <div class="option">
+        <input type="radio" name="opt" value="${i}"> ${opt}
+      </div>`;
+  });
+  document.getElementById("game").innerHTML = html;
+}
+
+function nextQuestion(){
+  const selected = document.querySelector('input[name="opt"]:checked');
+  if(!selected){
+    alert("Pilih jawaban dulu ya 😊");
+    return;
+  }
+  if(parseInt(selected.value) === questions[current].answer){
+    score++;
+  }
+  current++;
+  if(current < questions.length){
+    loadQuestion();
+  }else{
+    document.getElementById("game").innerHTML = `
+      <h3>🎉 Game Selesai!</h3>
+      <p>Skor kamu: <b>${score} / ${questions.length}</b></p>
+    `;
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

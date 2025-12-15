@@ -1,0 +1,79 @@
+<!-- pengertian.php -->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengertian Karir</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container slide-up">
+  <h2 class="title">Pengertian Karir</h2>
+
+  <div class="accordion">
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        Pengertian Karir
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-content">
+        <p>
+          Karir adalah rangkaian pengalaman kerja yang berkembang sepanjang hidup seseorang.
+          Karir mencakup sikap dan aktivitas kerja yang berkelanjutan untuk mencapai
+          kemajuan profesional serta kepuasan pribadi.
+        </p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        Pengertian Perencanaan Karir
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-content">
+        <p>
+          Perencanaan karir adalah proses menentukan tujuan karir dan langkah strategis
+          untuk mencapainya dengan memahami potensi diri, meneliti peluang dunia kerja,
+          serta menyusun langkah konkret menuju masa depan.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="index.php" class="btn back">Kembali</a>
+</div>
+
+<script>
+const headers = document.querySelectorAll('.accordion-header');
+
+headers.forEach(header => {
+  header.addEventListener('click', () => {
+
+    headers.forEach(h => {
+      if (h !== header) {
+        h.classList.remove('active');
+        h.nextElementSibling.style.maxHeight = null;
+        h.querySelector('.icon').textContent = '+';
+      }
+    });
+
+    header.classList.toggle('active');
+    const content = header.nextElementSibling;
+
+    if (content.style.maxHeight) {
+      content.style.maxHeight = null;
+      header.querySelector('.icon').textContent = '+';
+    } else {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      header.querySelector('.icon').textContent = '−';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

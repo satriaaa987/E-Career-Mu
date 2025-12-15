@@ -1,0 +1,282 @@
+/* === GLOBAL STYLE === */
+body{
+    font-family: Arial, sans-serif;
+    background: #e1eaeb;
+    margin: 0;
+    padding: 0;
+}
+
+.hero-bg{
+    background: linear-gradient(135deg, #9584e3, #9584e3, #9584e3);
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+}
+
+/* CONTAINER */
+.container{
+    max-width: 900px;
+    margin: 70px auto;
+    background: #bbe0fe;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.title{
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 45px;
+    font-weight: 700;
+    color: #376794;
+}
+
+/* === GRID 2×2 === */
+.menu-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom sejajar */
+    gap: 30px;
+    padding: 0 10px;
+}
+
+/* === CARD DESIGN === */
+.menu-card{
+    background: #fff8ef;
+    border: 2px solid #e4c9a3;
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    border-radius: 18px;
+    text-decoration: none;
+    color: #3a2a18;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: .3s ease;
+}
+
+.menu-card:hover{
+    transform: translateY(-6px);
+    background: #ffeacb;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.icon{
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+.text h3{
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.text p{
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #6b5a43;
+}
+
+/* Arrow */
+.arrow{
+    margin-left: auto;
+    font-size: 20px;
+    background: #ffffff;
+    border: 2px solid #d88936;
+    padding: 6px 11px;
+    border-radius: 50%;
+    color: #d88936;
+    flex-shrink: 0;
+}
+
+/* === ANIMASI === */
+.fade-in{
+    animation: fadein 1s ease-out;
+}
+
+@keyframes fadein{
+    from{ opacity: 0; transform: translateY(20px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+.choice-box{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.choice-btn{
+  padding: 16px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+  border: 2px solid #d88936;
+  background: #fff8ef;
+  color: #4a3825;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.choice-btn:hover{
+  background: #ffe0b5;
+  transform: translateY(-3px);
+}
+
+.content-box{
+  display: none; /* ⬅️ penting */
+  background: #fffdf8;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  margin-top: 20px;
+  animation: fadein .4s ease;
+}
+
+.content-box h3{
+  margin-top: 0;
+  color: #4a3825;
+}
+/* === ACCORDION === */
+.accordion{
+  margin-top: 30px;
+}
+
+.accordion-item{
+  border: 2px solid #e4c9a3;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  background: #fff8ef;
+}
+
+.accordion-header{
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a3825;
+  text-align: left;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header:hover{
+  background: #ffe6c7;
+}
+
+.accordion-content{
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  transition: max-height .35s ease;
+}
+
+.accordion-content p{
+  margin: 15px 0 20px;
+  font-size: 15px;
+  color: #5c4a36;
+  line-height: 1.6;
+}
+
+.accordion-header .icon{
+  font-size: 24px;
+  color: #d88936;
+}
+/* === RIASEC CARD ACCORDION === */
+.riasec-accordion{
+  max-width: 750px;
+  margin: 0 auto 30px;
+}
+
+.riasec-card{
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.riasec-header{
+  width: 100%;
+  border: none;
+  background: #f8fbff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.riasec-code{
+  width: 42px;
+  height: 42px;
+  background: #4e89ff;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.riasec-title{
+  font-weight: 700;
+  color: #2c3e50;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.riasec-toggle{
+  font-size: 24px;
+  color: #4e89ff;
+}
+
+.riasec-content{
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  transition: max-height .35s ease;
+}
+
+.riasec-content p{
+  margin: 16px 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+}
+a {
+  pointer-events: auto;
+}
+/* === FIX KONSULTASI TIDAK BISA DIKLIK === */
+.container{
+  position: relative;
+  z-index: 5;
+}
+
+.card{
+  position: relative;
+  z-index: 10;
+}
+
+.card a,
+.card button{
+  position: relative;
+  z-index: 20;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+.menu-card{
+  position: relative;
+  z-index: 999;
+}

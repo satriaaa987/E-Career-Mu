@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teori RIASEC</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #fef3c7);
+  margin: 0;
+  padding: 50px 20px;
+}
+
+.header{
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1{
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.header p{
+  color: #475569;
+}
+
+/* GRID */
+.grid{
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.card{
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+}
+
+/* HEADER CARD */
+.card-header{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  cursor: pointer;
+}
+
+.icon{
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-header h3{
+  flex: 1;
+  margin: 0;
+  color: #1e293b;
+}
+
+.toggle{
+  font-size: 22px;
+  color: #3b82f6;
+}
+
+/* CONTENT */
+.card-content{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 22px;
+}
+
+.card-content p{
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.card-content span{
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.card.active .card-content{
+  max-height: 300px;
+  padding-bottom: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Teori Karir RIASEC</h1>
+  <p>Kenali kepribadian dan pilihan karir berdasarkan John Holland</p>
+</div>
+
+<div class="grid">
+
+<!-- R -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">🛠️</div>
+    <h3>Realistic (R)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe pekerja teknis dan lapangan yang fokus pada praktik nyata. Lebih senang bekerja dengan alat, mesin, atau hewan dibandingkan interaksi sosial.</p>
+    <p><span>Contoh profesi:</span> Teknisi, Mekanik, Operator Mesin, Petani</p>
+  </div>
+</div>
+
+<!-- I -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">🔬</div>
+    <h3>Investigative (I)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe pemikir analitis dan peneliti yang menyukai pemecahan masalah berbasis data dan logika.</p>
+    <p><span>Contoh profesi:</span> Peneliti, Analis Data, Ahli Kimia, Ilmuwan</p>
+  </div>
+</div>
+
+<!-- A -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">🎨</div>
+    <h3>Artistic (A)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe kreatif dan ekspresif yang mengutamakan kebebasan berekspresi dan estetika.</p>
+    <p><span>Contoh profesi:</span> Desainer, Seniman, Penulis, Fotografer</p>
+  </div>
+</div>
+
+<!-- S -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">🤝</div>
+    <h3>Social (S)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe komunikatif dan penolong yang senang bekerja dengan menentukan kesejahteraan orang lain.</p>
+    <p><span>Contoh profesi:</span> Guru, Konselor, Perawat, Psikolog</p>
+  </div>
+</div>
+
+<!-- E -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">📈</div>
+    <h3>Enterprising (E)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe kepemimpinan dan persuasi yang pandai melihat peluang dan memengaruhi orang lain.</p>
+    <p><span>Contoh profesi:</span> Wirausaha, Marketing, Manajer, Sales</p>
+  </div>
+</div>
+
+<!-- C -->
+<div class="card">
+  <div class="card-header">
+    <div class="icon">📂</div>
+    <h3>Conventional (C)</h3>
+    <div class="toggle">+</div>
+  </div>
+  <div class="card-content">
+    <p>Tipe terstruktur dan administratif yang menyukai keteraturan, data, dan prosedur.</p>
+    <p><span>Contoh profesi:</span> Administrasi, Akuntan, Arsiparis</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.card-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const card = header.parentElement;
+    card.classList.toggle('active');
+    header.querySelector('.toggle').textContent =
+      card.classList.contains('active') ? '−' : '+';
+  });
+});
+</script>
+
+</body>
+</html>
